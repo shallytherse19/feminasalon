@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Femina — Beauty Parlour & Day Spa</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    
+    :root{
+      --blue: #0f4c81;
+      --gold: #d4af37;
+      --white: #ffffff;
+      --black: #0b0b0b;
+      --muted: #6b7280;
+      --max-width: 1200px;
+      --radius: 12px;
+      --gap: 1.25rem;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Poppins', system-ui, -apple-system, Arial;
+      color:var(--black);
+      background: linear-gradient(180deg,#fbfdff 0%, #ffffff 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block;height:auto}
+
+    /* Container */
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 1rem;}
+
+   /* --- NAVBAR BASE --- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  z-index: 1000;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 0;
+}
+
+/* --- LOGO --- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.logo-img {
+  width: 45px;
+  height: 45px;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 4px 8px rgba(15, 76, 129, 0.15);
+}
+
+.site-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #000;
+}
+
+.tagline {
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+/* --- NAV LINKS --- */
+.main-nav {
+  display: flex;
+  gap: 1.8rem;
+  align-items: center;
+}
+
+.main-nav a {
+  color: #6b7280;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  color: #0f4c81;
+}
+
+/* --- CTA BUTTON --- */
+.cta-book {
+  background: #d4af37;
+  color: #000;
+  padding: 0.6rem 1.3rem;
+  border-radius: 30px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.cta-book:hover {
+  background: #c49d2c;
+}
+
+/* --- NAVBAR ON SCROLL (optional) --- */
+.scrolled {
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 768px) {
+  .main-nav {
+    display: none; /* can be replaced with hamburger menu later */
+  }
+}
+
+  .hero {
+  background-image: url(hero3.jpg); /* Your image */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;          /* vertically center */
+  justify-content: center;      /* horizontally center */
+  text-align: center;           /* center text */
+  position: relative;
+  color: #0b0b0b;
+  padding: 2rem;
+}
+
+/* Optional soft overlay to make text readable */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.65); /* adjust opacity for clarity */
+  backdrop-filter: blur(2px);
+  z-index: 0;
+}
+
+/* Content box */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+
+.hero-content h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+}
+
+.hero-content h1 span {
+  color: #01375d
+}
+
+.hero-content p {
+  color: #1f2937;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+/* Buttons centered */
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: #0f4c81;
+  color: white;
+  padding: 0.9rem 1.8rem;
+  border-radius: 50px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 2px solid #0f4c81;
+  color: #0f4c81;
+  padding: 0.9rem 1.8rem;
+  border-radius: 50px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Optional: smooth fade-in animation */
+.hero-content {
+  animation: fadeInUp 1.5s ease forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+    /* ABOUT */
+    section.about{padding:3rem 0;border-top:1px solid rgba(15,76,129,0.03)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+    .about-text h2{font-family:'Montserrat',sans-serif;font-size:1.8rem;margin:0 0 0.6rem}
+    .about-text p{color:#374151}
+    .about-image{border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(15,76,129,0.06)}
+
+    /* SERVICES */
+    section.services{padding:3rem 0}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:1rem}
+    .service-card{
+      background:var(--white);border-radius:12px;border:1px solid rgba(15,76,129,0.06);
+      overflow:hidden;padding-bottom:1rem;box-shadow:0 6px 20px rgba(2,6,23,0.03);transition:transform .25s ease,box-shadow .25s ease
+    }
+    .service-card:hover{transform:translateY(-8px);box-shadow:0 18px 50px rgba(15,76,129,0.08)}
+    .service-card .thumb{height:200px;overflow:hidden}
+    .service-card h3{font-family:'Montserrat',sans-serif;color:var(--blue);margin:0.8rem 1rem 0.4rem;font-size:1.05rem}
+    .service-card p{margin:0 1rem 0.8rem;color:#26303b}
+    .service-card .small-btn{display:inline-block;margin-left:1rem;background:var(--gold);color:var(--black);padding:0.5rem 0.9rem;border-radius:999px;font-weight:700}
+
+    /* GALLERY */
+    section.gallery{padding:3rem 0;border-top:1px solid rgba(15,76,129,0.03)}
+    .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0.6rem}
+    .gallery-grid figure{overflow:hidden;border-radius:10px;height:260px}
+    .gallery-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+    .gallery-grid figure:hover img{transform:scale(1.07)}
+
+    
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #ffffff;
+  color: var(--black);
+  margin: 0;
+  padding: 0;
+}
+
+/* Section container */
+.reviews {
+  padding: 4rem 1rem;
+  text-align: center;
+  max-width: 1300px;
+  margin: 0 auto;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Section header */
+.reviews h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.6rem;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.reviews p.section-desc {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 850px;
+  margin: 0 auto 2.5rem;
+}
+
+/* Slider container */
+.slider {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  animation: scroll 30s linear infinite;
+}
+
+.slider:hover {
+  animation-play-state: paused; /* Pause when hovered */
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Duplicate track for infinite effect */
+.slider-track {
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* Review card */
+.review-card {
+  flex: 0 0 300px;
+  background: #f9fafc;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(15, 76, 129, 0.06);
+  padding: 2rem 1.2rem 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.review-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 35px rgba(15, 76, 129, 0.1);
+}
+
+/* Profile image */
+.review-card img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--blue);
+  margin-bottom: 1rem;
+}
+
+/* Name & date */
+.review-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--black);
+  font-weight: 700;
+}
+.review-date {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+
+/* Stars */
+.stars {
+  color: var(--gold);
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+/* Review text */
+.review-card p {
+  font-size: 0.95rem;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+/* Read more link */
+.read-more {
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .review-card {
+    flex: 0 0 250px;
+    padding: 1.5rem;
+  }
+}
+    /* CONTACT */
+    section.contact{padding:3rem 0;background:linear-gradient(180deg, rgba(15,76,129,0.03), rgba(15,76,129,0.01))}
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:1.5rem;align-items:start}
+    .contact-card{background:var(--white);padding:1rem;border-radius:12px;border:1px solid rgba(15,76,129,0.05);box-shadow:0 8px 30px rgba(2,6,23,0.03)}
+    .contact-card h3{margin:0 0 0.6rem;font-family:'Montserrat',sans-serif;color:var(--blue)}
+    .contact-card p{margin:0 0 0.6rem;color:#333}
+    .contact-form label{display:block;margin-bottom:0.5rem;font-weight:600;color:#222}
+    .contact-form input,.contact-form textarea{
+      width:100%;padding:0.75rem;border-radius:8px;border:1px solid rgba(15,76,129,0.08);margin-bottom:0.8rem;font-size:0.95rem
+    }
+    .contact-form button{background:var(--blue);color:var(--white);padding:0.8rem 1rem;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+
+    /* FOOTER */
+    footer.site-footer{padding:2rem 0;background:#07182a;color:#cbd5e1;margin-top:2rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:1rem;align-items:center}
+    .footer-inner p{margin:0;color:#cbd5e1}
+
+    /* Responsive */
+    @media (max-width:1100px){
+      .hero{grid-template-columns:1fr 380px}
+      .services-grid{grid-template-columns:repeat(2,1fr)}
+      .pricing-grid{grid-template-columns:repeat(2,1fr)}
+      .gallery-grid{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width:800px){
+      nav.main-nav{display:none}
+      .hero{grid-template-columns:1fr;gap:1.2rem}
+      .about-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .gallery-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:480px){
+      .gallery-grid{grid-template-columns:1fr}
+      .services-grid{grid-template-columns:1fr}
+      .pricing-grid{grid-template-columns:1fr}
+      .hero-title{font-size:1.6rem}
+      .logo .mark{width:40px;height:40px}
+      .site-title{font-size:0.95rem}
+    }
+
+    /* Minor utility */
+    .muted{color:var(--muted);font-size:0.95rem}
+    .center{text-align:center}
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="site-header">
+  <div class="container nav-inner">
+    <div class="logo">
+      <img src="nav.jpg" alt="Femina Logo" class="logo-img">
+      <div>
+        <div class="site-title">Femina</div>
+        <div class="tagline">Beauty Parlour & Day Spa</div>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#contact" class="cta-book">Book Now</a>
+  </div>
+</header>
+
+  <!-- HERO -->
+  <main>
+   <section class="hero" id="home">
+  <div class="hero-content">
+    <p style="color:#d4af37; font-weight:600;"></p>
+    <h1>Relax, Rejuvenate & Glow — <span>FEMINA</span></h1>
+    <p>Award-winning stylists and licensed therapists, premium organic products, and bespoke beauty experiences — right in the heart of Madurai.</p>
+    
+     <div class="hero-buttons">
+      <a class="btn-primary " href="#services">Our Services</a>
+      <a class="btn-secondary" href="#contact">Contact Us</a>
+    </div>
+
+    <p style="margin-top:1.5rem;">
+      <strong>Open:</strong> Mon–Sat 9:30 AM – 8:30 PM &nbsp;<br> Sun 10:00 AM - 6:00 PM   &nbsp;
+      <strong><br>Phone:</strong> +91-9894150746
+    </p>
+  </div>
+</section>
+
+
+
+    <!-- ABOUT -->
+    <section id="about" class="container about" aria-labelledby="about-heading">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2 id="about-heading">Where style meets serenity</h2>
+          <p>At <strong>Femina Salon & DaySpa</strong>, we blend professional expertise with a warm, calming environment. Our team delivers personalized treatments — from precision haircuts and colour to therapeutic massages, facials, and bridal makeup. We use premium products chosen for results and comfort.</p>
+
+          <p>We believe beauty is wellness. Each service is crafted to leave you looking radiant and feeling restored.</p>
+
+          <p><a class="btn-primary" href="#services">Explore Services</a></p>
+        </div>
+
+        <div class="about-image">
+          <img src="story.jpg" alt="Salon chairs and elegant mirrors">
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="container services" aria-labelledby="services-heading">
+      <div class="center">
+        <div class="muted">MORE THAN JUST HAIR & BEAUTY</div>
+        <h2 id="services-heading" style="font-family:'Montserrat',sans-serif;margin-top:0.3rem">Where every look is crafted with passion</h2>
+        <p class="muted" style="max-width:780px;margin:0.6rem auto 0">From classic styling to advanced spa rituals, our services focus on healthy hair and glowing skin — personalized for your needs.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <article class="service-card" aria-labelledby="svc1">
+          <div class="thumb"><img src="ser1.jpg" alt="Women's haircut"></div>
+          <h3 id="svc1">Makeup Artist</h3>
+          <p>Professional makeup artist specializing in flawless bridal, party, and occasion looks that enhance your natural beauty.</p>
+          <a class="small-btn" href="#contact">Book</a>
+        </article>
+
+        <!-- Service 2 -->
+        <article class="service-card" aria-labelledby="svc2">
+          <div class="thumb"><img src="ser2.jpg" alt="Hair colouring"></div>
+          <h3 id="svc2">Aroma therapist</h3>
+          <p>Certified aroma therapist offering relaxing, holistic treatments using pure essential oils to heal, calm, and rejuvenate the mind and body.</p>
+          <a class="small-btn" href="#contact">Book</a>
+        </article>
+
+        <!-- Service 3 -->
+        <article class="service-card" aria-labelledby="svc3">
+          <div class="thumb"><img src="ser3.jpg" alt="Spa treatment and massage"></div>
+          <h3 id="svc3">Training institution</h3>
+          <p>Premier beauty and wellness training institution providing professional courses in makeup, hair, and spa therapy for aspiring experts.</p>
+          <a class="small-btn" href="#contact">Book</a>
+        </article>
+
+        <article class="service-card" aria-labelledby="svc3">
+          <div class="thumb"><img src="ser4.avif" alt="Spa treatment and massage"></div>
+          <h3 id="svc3">Fitness center</h3>
+          <p>Modern fitness center dedicated to personalized workouts, strength training, and wellness programs for a healthier, stronger you.</p>
+          <a class="small-btn" href="#contact">Book</a>
+        </article>
+
+        <article class="service-card" aria-labelledby="svc3">
+          <div class="thumb"><img src="ser5.jpg" alt="Spa treatment and massage"></div>
+          <h3 id="svc3">Aerobics</h3>
+          <p>Energizing aerobics sessions designed to boost stamina, burn calories, and keep you fit while having fun with rhythm and movement.</p>
+          <a class="small-btn" href="#contact">Book</a>
+        </article>
+
+        <article class="service-card" aria-labelledby="svc3">
+          <div class="thumb"><img src="ser6.jpg" alt="Spa treatment and massage"></div>
+          <h3 id="svc3">Yoga</h3>
+          <p>Holistic yoga sessions that balance body, mind, and spirit through guided postures, breathwork, and relaxation techniques.</p>
+          <a class="small-btn" href="#contact">Book</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="container gallery" aria-labelledby="gallery-heading">
+      <div class="center" style="margin-bottom:0.9rem">
+        <div class="muted">OUR WORK</div>
+        <h2 id="gallery-heading" style="margin-top:0.3rem">Gallery — moments we love</h2>
+      </div>
+
+      <div class="gallery-grid" aria-hidden="false">
+        <figure><img src="gall1.jpg" alt="Gallery image 1"></figure>
+        <figure><img src="gall2.jpg" alt="Gallery image 2"></figure>
+        <figure><img src="gall3.jpg" alt="Gallery image 3"></figure>
+        <figure><img src="gall4.jpg" alt="Gallery image 4"></figure>
+        <figure><img src="gall5.jpg" alt="Gallery image 4"></figure>
+        <figure><img src="gall6.jpg" alt="Gallery image 4"></figure>
+        <figure><img src="gall7.jpg" alt="Gallery image 4"></figure>
+        <figure><img src="gall8.jpg" alt="Gallery image 4"></figure>
+        <figure><img src="gall9.jpg" alt="Gallery image 4"></figure>
+        <figure><img src="gall10.jpg" alt="Gallery image 4"></figure>
+        <figure><img src="gall11.jpg" alt="Gallery image 4"></figure>
+        <figure><img src="gall12.jpg" alt="Gallery image 4"></figure>
+        <figure><img src="gall13.webp" alt="Gallery image 4"></figure>
+        <figure><img src="gall14.jpg" alt="Gallery image 4"></figure>
+        <figure><img src="gall15.jpg" alt="Gallery image 4"></figure>
+        <figure><img src="gall16.jpg" alt="Gallery image 4"></figure>
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+  <h2>REAL STORIES, REAL TRANSFORMATIONS</h2>
+  <p class="section-desc">
+    At Femina Salon & DaySpa, we’re proud to have earned the trust and love of our clients. 
+    Each experience is personal, unique, and unforgettable. Here’s what they have to say:
+  </p>
+
+  <!-- Auto Sliding Carousel -->
+  <div class="slider">
+    <div class="slider-track">
+      
+      <div class="review-card">
+        <img src="rew1.png" alt="Client 1">
+        <h3>meenu meenu</h3>
+        <div class="review-date">2 months ago</div>
+        <div class="stars">★★★★★</div>
+        <p>Very nice all services and good affordable price keep going to visit service paakka mass....Thanku</p>
+        <a href="#" class="read-more"></a>
+      </div>
+
+      <div class="review-card">
+        <img src="rew2.png" alt="Client 2">
+        <h3>Santhi Nagaiah</h3>
+        <div class="review-date">2 years ago</div>
+        <div class="stars">★★★★★</div>
+        <p>I'm Sanju from Malaysia,cm for Meenakshi Amman temple look for facial she's gave me one package if facial manicure& pedicure with cheapest rate and polite staff who bring up all the service,shesVery Professional and Friendly! Amazing Make-up skills. ❤️❤️❤️👍</p>
+        <a href="#" class="read-more"></a>
+      </div>
+
+      <div class="review-card">
+        <img src="rew3.png" alt="Client 3">
+        <h3>then mozhi</h3>
+        <div class="review-date">3 years ago</div>
+        <div class="stars">★★★★★</div>
+        <p>Very clean &Neat,sincere worker,special involvement in each
+Work,Meganti work awesome.
+Eye makeup fantastic.
+Plesant parlour.safe & secure to all costumers.</p>
+        <a href="#" class="read-more"></a>
+      </div>
+
+      <div class="review-card">
+        <img src="rew4.png" alt="Client 4">
+        <h3>Indhu Subbu
+        </h3>
+        <div class="review-date">3 years ago</div>
+        <div class="stars">★★★★★</div>
+        <p>I have been visiting this Spa   ,since 2015.i used to come once in a month.The way they handling  the  customer is fabulous.Their service they are offering is completely satisfied.</p>
+        <a href="#" class="read-more"></a>
+      </div>
+
+      <!-- duplicate cards for continuous loop -->
+      <div class="review-card">
+        <img src="rew5.png" alt="Client 1">
+        <h3>SWETHA CHANDRASEKARA PANDIAN</h3>
+        <div class="review-date">3 years ago</div>
+        <div class="stars">★★★★★</div>
+        <p>I highly recommend Serene & Shine Beauty Parlour! The team is friendly, professional, and talented.</p>
+        <a href="#" class="read-more"></a>
+      </div>
+
+      <div class="review-card">
+        <img src="rew6.png" alt="Client 2">
+        <h3>Anita Vijay</h3>
+        <div class="review-date">3 years ago</div>
+        <div class="stars">★★★★★</div>
+        <p>Best experience and the make up did was very natural.</p>
+        <a href="#" class="read-more"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- CONTACT (with Google Map for PNR Complex, EMS Road, Ponmeni, Madurai 625016) -->
+    <section id="contact" class="container contact" aria-labelledby="contact-heading">
+      <div class="center">
+        <div class="muted">GET IN TOUCH</div>
+        <h2 id="contact-heading" style="margin-top:0.3rem">Contact & Location</h2>
+      </div>
+
+      <div class="contact-grid" style="margin-top:1rem;">
+        <div class="contact-card">
+          <h3>Visit or Call</h3>
+          <p><strong>Femina — Beauty Parlour & Day Spa</strong></p>
+          <p>H50, 1st Milkbooth stop, Ellis Nagar, Madurai 625016, Tamil Nadu, India</p>
+          <p><strong>Phone:</strong> +91-[9894150746] &nbsp; • &nbsp; <strong>Email:</strong> murielfeminaa@gmail.com</p>
+
+          <hr style="border:none;border-top:1px solid rgba(15,76,129,0.05);margin:1rem 0">
+
+          <div class="contact-form" aria-label="Contact form">
+            <form action="#" method="post" onsubmit="return false;">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required>
+
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="How can we help?" required></textarea>
+
+              <button type="submit">Send Message</button>
+            </form>
+          </div>
+        </div>
+
+        <div style="border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(15,76,129,0.06)">
+          
+          <iframe
+  title="Femina Salon & Day Spa for Ladies & Kids, Ellis Nagar, Madurai"
+  src="https://www.google.com/maps?q=Femina+Salon+%26+Day+Spa+for+Ladies+%26+Kids,+Ellis+Nagar,+Madurai,+Tamil+Nadu+625016&output=embed"
+  width="100%"
+  height="420"
+  style="border:0;"
+  allowfullscreen=""
+  loading="lazy"
+  referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div style="font-weight:700;color:var(--white);font-family:'Montserrat',sans-serif">Femina Salon & DaySpa</div>
+        <div class="muted" style="margin-top:0.3rem">H50, 1st Milkbooth stop, Ellis Nagar, Madurai, Tamil Nadu 625016</div>
+      </div>
+
+      <p>© <span id="year">Femina Salon & DaySpa</span>  · All rights reserved · <span style="color:var(--gold)">Made with care</span></p>
+    </div>
+  </footer>
+
+  <!-- Small accessibility: fill year via small inline script only for convenience (optional) -->
+  <script>
+    // Very small inline script to set current year in footer (safe; tiny progressive enhancement)
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script>
+  window.addEventListener('scroll', function() {
+    const header = document.querySelector('.site-header');
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  });
+</script>
+
+</body>
+</html>
